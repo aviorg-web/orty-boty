@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# בוטי המתמטי — מורה AI למתמטיקה לכיתה ז'
 
-# Run and deploy your AI Studio app
+צ'אטבוט לימודי בעברית שמלווה תלמידי כיתה ז' (קבוצת הצטיינות) בנושאי הליבה של תוכנית הלימודים. הבוט מסביר, עוצר כדי לבדוק שהתלמיד הבין, ורק אז נותן תרגיל.
 
-This contains everything you need to run your app locally.
+<!-- הוסף כאן צילום מסך: ![בוטי המתמטי](docs/screenshot.png) -->
 
-View your app in AI Studio: https://ai.studio/apps/drive/1pC72vPj77yGwqpsTF5_K6lbMU3HHFlH8
+## איך זה עובד
 
-## Run Locally
+1. התלמיד מזין את שמו ובוחר נושא
+2. בוחר בין הסבר תיאורטי לתרגול
+3. אחרי כל הסבר הבוט שואל אם ההסבר היה ברור, ורק אחר כך מציג תרגיל
+4. אם ההסבר לא היה ברור, הבוט מסביר שוב בדרך פשוטה יותר או עם דוגמה אחרת
+5. בהנדסה הבוט מצרף שרטוט SVG להסבר ולתרגיל
 
-**Prerequisites:**  Node.js
+הבוט עונה על שאלות במתמטיקה בלבד.
 
+## נושאים
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- פעולות במספרים מכוונים
+- ביטויים אלגבריים והצבה בביטוי אלגברי
+- חוק הפילוג
+- ארבע פעולות החשבון
+- הנדסה: מלבן וצורות מורכבות
+
+## טכנולוגיות
+
+React + TypeScript, Vite, Google Gemini (`gemini-2.5-flash`) עם הנחיית מערכת פדגוגית, ו-MathJax להצגת נוסחאות.
+
+## הרצה מקומית
+
+```bash
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local
+npm run dev
+```
+
+## מגבלות ידועות
+
+- הקריאה ל-Gemini נעשית מהדפדפן, ולכן מפתח ה-API חשוף בגרסה שנפרסת. לפריסה ציבורית צריך להעביר את הקריאה לשרת (למשל Serverless Function).
+- השיחה נשמרת רק בזיכרון של הדפדפן ואין מעקב התקדמות בין מפגשים.
